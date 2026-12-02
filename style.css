@@ -183,6 +183,7 @@ animation-delay: 0.3s;
 transform: translateY(40px);
 animation: revealUp 1.4s ease forwards;
 }
+
 .head-content .btn:hover{
     background-color: #1F2A44;
     color: #E09F3E;
@@ -563,7 +564,7 @@ animation: revealUp 1.8s ease forwards;
     z-index: 0;
     left: 50%;
     margin-left: -5px;
-	border-radius: 5px;
+    border-radius:5px;
 }
 
 /* Timeline bar animation */
@@ -1805,8 +1806,9 @@ nav .fa-solid{
 }
 .head-content .btn{
     margin-top: 15px;
-    padding:2px 5px;
+    padding:5px;
     border-radius: 5px;
+    border: 1px solid #E09F3E;
     font-weight:500;
 }
 .head{
@@ -1816,7 +1818,7 @@ nav .fa-solid{
 
 /*----------SERVICES---------*/
 .service{
-    margin:-60px 20px 80px 20px;
+    margin:-80px 20px 80px 20px;
 }
 .services{
     display: flex;
