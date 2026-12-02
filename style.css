@@ -847,7 +847,19 @@ animation: revealUp 1.8s ease forwards;
     font-size:0.8rem;
 }
 
+/*--------WEB AD----------*/
 
+.web-ad div{
+    width:100%;
+    margin-bottom:60px;
+}
+.web-ad div img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height:250px;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.15);
+}
 /* =========================================
    PIXEL INTELLIGENT - PRICING SECTION
 ========================================= */
@@ -1557,6 +1569,11 @@ form button{
         font-size:15px;
         color: #E09F3E;
     }
+
+    /*----------WEB AD GIF------*/
+    .web-ad{
+        display: none;
+    }
 }
 
 /*-----------CTA section--------*/
@@ -2009,3 +2026,51 @@ nav .fa-solid{
         scroll-behavior: auto !important;
     }
 }
+
+
+
+
+/* ==========================
+   GENERAL REVEAL ANIMATION
+========================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skills progress bars */
+.skillsSec .bar span {
+    width: 0;
+}
+
+.skillsSec.animate .html {
+    animation: html 3s ease forwards;
+}
+
+.skillsSec.animate .css {
+    animation: css 3s ease forwards;
+}
+
+.skillsSec.animate .javascript {
+    animation: javascript 3s ease forwards;
+}
+
+.skillsSec.animate .photoshop {
+    animation: photoshop 3s ease forwards;
+}
+
+.skillsSec.animate .illustrator {
+    animation: illustrator 3s ease forwards;
+}
+
+.skillsSec.animate .afterEffects {
+    animation: afterEffects 3s ease forwards;
+}
+
