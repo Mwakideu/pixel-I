@@ -55,8 +55,6 @@
                         <span class="fixed">Hello I'm Alex,</span><br>
                         <span class="animate"></span>
                     </h1></div>
-            <!----<h1><em style="color:white">Hello I'm Alex,</em><br>
-            BRAND IDENTITY / WEB<br>DESIGNER.</h1>---->
             <p>I Help Businesses Build Identities That Feel Established.</p>
             <div class="revealed">
             <a href="https://wa.me/254705822326" class="btn" target="_blank">Let's Talk</a>
@@ -75,7 +73,7 @@
 
     <!------------SERVICE----------->
 
-    <section class="service">
+    <section class="service reveal">
          <h2>Services</h2>
             <div class="services">
             <div class="img1">
@@ -208,7 +206,7 @@
     <!-------------ABOUT--------->
     
     <section>
-        <div class="parallax">
+        <div class="parallax reveal">
             <div class="inner-parallax">
                 <div class="about-content">
         <h2>About</h2>
@@ -221,7 +219,7 @@
 
 <!-------Work Process--------->
 
-<section class="timeline">
+<section class="timeline reveal">
     <h2>My Work Process</h2>
     <p>Every great project starts with understanding the bigger picture. My process combines strategy, creativity and thoughtful execution to turn ideas into meaningful brand and digital experiences.</p>
     <div class="workProcessCards">
@@ -271,7 +269,7 @@
 
 
 <!----- Skills Section ------>
-<section class="skillsSec" id="skillsSection">
+<section class="skillsSec reveal" id="skillsSection">
     <h2>My Skills</h2>
     <p class="skillsIntro">A blend of creativity and technical expertise. I use design tools and web technologies to build distinctive brand identities and digital experiences that look great and serve a purpose.</p>
 
@@ -330,7 +328,7 @@
 
     <!-------TESTIMONIALS----->
 
-    <section class="testimonial-sec">
+    <section class="testimonial-sec reveal">
         <div class="testimonials">
             <h2>Testimonials</h2>
             <p>Behind every brand project is a partnership built on trust, communication, and creative thinking.
@@ -380,6 +378,13 @@
         </div>
     </section>
 
+    <!-----web ad----->
+    <section class="web-ad reveal">
+        <div>
+            <img src="./images/web_ad_2.gif">;
+        </div>
+    </section>
+
 
     <!------CONTACT US------>
 
@@ -399,7 +404,7 @@
     </section>
 
     <!----------CTA section------->
-    <section class="parallax2">
+    <section class="parallax2" >
         <div class="inner-parallax2">
             <h3>Are You Ready To Start</h3>
             <h2>A New Project With Me?</h2>
@@ -458,19 +463,58 @@
 
         <script>
 
-const reveals = document.querySelectorAll(".reveal");
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if(entry.isIntersecting){
-      entry.target.classList.add("active");
-    }
-  });
-}, {
-  threshold: 0.2
+document.addEventListener("DOMContentLoaded", function () {
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                // Reveal the section
+                entry.target.classList.add("active");
+
+                // Animate the skills progress bars
+                if (entry.target.classList.contains("skillsSec")) {
+                    entry.target.classList.add("animate");
+                }
+
+                // Animate the work process timeline
+                if (entry.target.classList.contains("timeline")) {
+
+                    const timelineItems = entry.target.querySelectorAll(".timeline-item");
+                    const timelineBar = entry.target.querySelector(".timeline-bar");
+
+                    timelineItems.forEach(function (item) {
+                        item.classList.add("move-down");
+                    });
+
+                    if (timelineBar) {
+                        timelineBar.classList.add("move-line");
+                    }
+                }
+
+                // Run the reveal animation only once
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+        threshold: 0,
+        rootMargin: "0px 0px -10% 0px"
+    });
+
+    reveals.forEach(function (element) {
+        observer.observe(element);
+    });
+
 });
 
-reveals.forEach((el) => observer.observe(el));
 
 </script>
 
