@@ -854,6 +854,11 @@ animation: revealUp 1.8s ease forwards;
     width:800px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
+@media (max-width: 768px){
+    .video-ad{
+        display: none;
+    }
+}
 
 /* =========================================
    PIXEL INTELLIGENT - PRICING SECTION
@@ -1564,6 +1569,7 @@ form button{
         font-size:15px;
         color: #E09F3E;
     }
+
 }
 
 /*-----------CTA section--------*/
