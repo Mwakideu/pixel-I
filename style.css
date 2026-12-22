@@ -1639,7 +1639,7 @@ form button{
     .main-logo{
     width:150px;
     margin-left:30px;
-}
+    }
     .nav-links {
         position: absolute;
         right:0;
@@ -1754,10 +1754,18 @@ form button{
     height: 65vh;
     margin-bottom:20px;
     }
+    .main-logo{
+    width:100px;
+    }
+    nav{
+        padding:15px 0;
+    }
     nav .openBtn{
+        top:15px;
         font-size:20px;
     }
     nav .closeBtn{
+        top:15px;
         font-size:10px;
     }
     .H-content{
