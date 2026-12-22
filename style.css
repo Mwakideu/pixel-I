@@ -1645,6 +1645,7 @@ form button{
         right:0;
         top:0;
         background-color:#1F2A44;
+        z-index:10;
         
         /*animation*/
         transform: translateX(100%);
