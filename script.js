@@ -1,3 +1,31 @@
+/*-------- MOBILE MENU ANIMATION--------*/
+let openBtn = document.querySelector('.openBtn');
+let closeBtn = document.querySelector('.closeBtn');
+let navMenu = document.querySelector('.nav-links');
+let navLinks = document.querySelectorAll('.nav-links li');
+
+const openMenu = (()=>{
+  navMenu.classList.add('active');
+});
+
+const closeMenu = (()=>{
+  navMenu.classList.remove('active');
+})
+
+openBtn.addEventListener('click', openMenu);
+closeBtn.addEventListener('click', closeMenu);
+
+document.addEventListener('click', (e)=>{
+  if(navMenu.classList.contains('active') && !navMenu.contains(e.target) && !openBtn.contains(e.target)){
+    closeMenu();
+  }
+});
+
+navLinks.forEach((link)=>{
+  link.addEventListener('click', ()=>{
+    closeMenu();
+  })
+});
 
 
 /* ---------- Portfolio gallery filter (home + projects) ----------
@@ -27,66 +55,6 @@ if (filterContainer && galleryItems.length) {
     }
   });
 }
-
-/* ---------- Mobile menu: open / close + accessibility ----------
-   The hamburger and close icons in the HTML have role="button"
-   and tabindex="0" so they can be reached with the Tab key.
-   We attach behaviour here with addEventListener instead of
-   inline onclick="..." — keeping all menu logic in one place. */
-const navLinks = document.getElementById("navLinks");
-const menuOpenBtn = document.getElementById("menuOpen");
-const menuCloseBtn = document.getElementById("menuClose");
-
-function openMenu() {
-  navLinks.style.right = "0";
-  menuOpenBtn.setAttribute("aria-expanded", "true");
-}
-function closeMenu() {
-  navLinks.style.right = "-200px";
-  menuOpenBtn.setAttribute("aria-expanded", "false");
-}
-
-if (navLinks && menuOpenBtn) {
-  // open with the hamburger, close with the X
-  menuOpenBtn.addEventListener("click", openMenu);
-  if (menuCloseBtn) menuCloseBtn.addEventListener("click", closeMenu);
-
-  // close the menu the moment a link is chosen
-  navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-
-  // close on Escape
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
-  });
-
-  // close when clicking anywhere outside the menu
-  document.addEventListener("click", (event) => {
-    if (!navLinks.contains(event.target) && !menuOpenBtn.contains(event.target)) {
-      closeMenu();
-    }
-  });
-
-  // open with Enter / Space when the hamburger is focused
-  menuOpenBtn.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openMenu();
-    }
-  });
-}
-
-
-/* ---------- Decorative images: empty alt for screen readers ----------
-   Images that sit beside a heading (service icons, client photos) and the
-   case-study showcase sheets are decorative — the heading or page title
-   already says what they are. An empty alt tells assistive tech to skip
-   them instead of reading out the filename. We skip any image that
-   already has alt text (e.g. the gallery covers and the hero portrait). */
-document.querySelectorAll('.service-content img, .services-pageb img, .client-details img, .a-images img').forEach((img) => {
-  if (!img.alt) img.alt = '';
-});
 
 
 /*------Work Process-------*/
@@ -216,10 +184,7 @@ mobileCta.appendChild(call);
 mobileCta.appendChild(whatsapp);
 document.body.appendChild(mobileCta);
 
-/* ---------- Link testimonials to their case studies ----------
-   Each testimonial card gets a "View project →" link based on the
-   client's photo, turning praise into evidence. On pages with no
-   testimonials, querySelectorAll returns an empty list — no-op. */
+/* ---------- Link testimonials to their case studies ----------*/
 const testimonialProjectLinks = {
   'CEO-AMARA.png': './amara.html',
   'CEO-verdura.png': './verdura.html',
@@ -237,7 +202,7 @@ document.querySelectorAll('.testimony-part').forEach((card) => {
   card.appendChild(link);
 });
 
-// WEBSITE PRELOADER
+
 
 /* ==========================
    WEBSITE PRELOADER
