@@ -81,6 +81,7 @@ nav{
 }
 .nav-links ul li{
     list-style: none;
+    border: none;
 }
 .nav-links ul li a{
     color:#1F2A44;
@@ -1705,6 +1706,12 @@ form button{
     margin:0px;
     text-align: center;
     }
+    .H-content .headerTyping .animate{
+        margin-bottom: 0px;
+    }
+    .H-content div p{
+        margin-bottom: 5px;
+    }
     /* Services: stack image above the grid so cards have room */
     .service{
         margin:0 40px 60px 40px;
@@ -1758,7 +1765,7 @@ form button{
     width:100px;
     }
     nav{
-        padding:15px 0;
+        padding:18px 0;
     }
     nav .openBtn{
         top:15px;
@@ -1771,11 +1778,21 @@ form button{
     .H-content{
         height:60vh;
     }
+    .H-content .btn-talk, .head-content .btn-talk{
+        font-size:0.8rem;
+        padding:2px;
+    }
+    .H-content p, .head-content p{
+        font-size:0.8rem;
+    }
+    .head-content h1{
+        font-size:1.2rem;
+    }
     .H-content div h1{
-    color: white;
-    font-size: 1.2rem;
-    margin-bottom:3px;
-}
+        color: white;
+        font-size: 1.2rem;
+        margin-bottom:0px;
+    }
 .H-content div .animate{
     font-size: 1.3rem;
     margin:0 20px;
