@@ -145,6 +145,20 @@ nav .closeBtn{
 .H-content .h-img1{
     width:400px;
     margin-right:80px;
+    
+    /*--Hero img animation--*/
+    animation: animateh-img 4s ease-in-out infinite;
+}
+@keyframes animateh-img{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-12px);
+    }
+    100%{
+        transform:translateY(0);
+    }
 }
 .H-content .btn-talk, .head-content .btn-talk{
     text-decoration: none;
@@ -1701,6 +1715,9 @@ form button{
     .H-content .h-img1{
     width:250px;
     margin:0px;
+
+    /*Animation*/
+    animation: none;
     }
     .H-content:first-child{
     margin:0px;
